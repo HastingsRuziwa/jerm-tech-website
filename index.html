@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JERM Tech & Security Solutions (Pvt) Ltd provides professional IT services, CCTV and alarm systems, access control, solar solutions, and technical support in Zimbabwe." />
+  <title>JERM Tech &amp; Security Solutions (Pvt) Ltd</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b12;
+      --bg-soft: #0c1522;
+      --bg-card: rgba(16, 24, 38, 0.82);
+      --bg-card-2: rgba(9, 14, 24, 0.9);
+      --text: #eef3fb;
+      --muted: #a1b0c5;
+      --line: rgba(255,255,255,0.08);
+      --silver: #c9d2dc;
+      --cyan: #63d8f2;
+      --purple: #8875ff;
+      --pink: #db88c9;
+      --black: #05070b;
+      --shadow: 0 24px 60px rgba(0,0,0,0.34);
+      --radius: 24px;
+      --grad-accent: linear-gradient(135deg, var(--cyan), var(--purple), var(--pink));
+      --grad-soft: linear-gradient(135deg, rgba(99,216,242,.18), rgba(136,117,255,.10), rgba(219,136,201,.10));
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(99,216,242,.08), transparent 20%),
+        radial-gradient(circle at 85% 10%, rgba(136,117,255,.08), transparent 20%),
+        radial-gradient(circle at 84% 88%, rgba(219,136,201,.06), transparent 18%),
+        linear-gradient(180deg, #05070b, #09111d 22%, #0d1522 56%, #070b12 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.58), transparent 94%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    img { display: block; width: 100%; max-width: 100%; }
+    a { color: inherit; }
+    h1,h2,h3,h4,h5,.brand-text,.btn,.section-kicker,.tab-btn { font-family: 'Syne', sans-serif; }
+    section { padding: 6rem 6%; position: relative; }
+    .container { max-width: 1400px; margin: 0 auto; }
+    .glass { background: var(--bg-card); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(16px); }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .section-kicker { display: inline-flex; align-items: center; gap: .6rem; color: var(--silver); letter-spacing: .14em; text-transform: uppercase; font-size: .76rem; font-weight: 700; margin-bottom: .9rem; }
+    .section-kicker::before { content:''; width: 10px; height: 10px; border-radius: 50%; background: var(--grad-accent); box-shadow: 0 0 18px rgba(136,117,255,.35); }
+    .section-title { font-size: clamp(2rem, 3vw, 3rem); line-height: 1.06; letter-spacing: -.03em; margin-bottom: 1rem; font-weight: 800; }
+    .section-sub { color: var(--muted); max-width: 760px; line-height: 1.8; font-size: 1rem; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; text-decoration:none; padding: .95rem 1.35rem; border-radius: 999px; font-size: .94rem; font-weight: 700; transition: .25s ease; cursor:pointer; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: linear-gradient(135deg, var(--cyan), #81a6ff); color: #07101c; box-shadow: 0 14px 30px rgba(99,216,242,.16); }
+    .btn-secondary { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.10); color: var(--text); }
+    .btn-secondary:hover { border-color: rgba(136,117,255,.4); }
+    .pill { border:1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.03); border-radius:999px; padding:.7rem .95rem; color:var(--silver); font-size:.84rem; font-weight:600; }
+
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 6%;
+      background: rgba(6,10,16,.76);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.05);
+      transition: .25s ease;
+    }
+    .nav-brand { display:flex; align-items:center; gap:.9rem; text-decoration:none; min-width:0; }
+    .nav-logo { width: 56px; height:56px; border-radius:50%; overflow:hidden; border:1px solid rgba(255,255,255,.10); box-shadow:0 12px 30px rgba(0,0,0,.28); background:#08121f; flex-shrink:0; }
+    .nav-logo img { width:100%; height:100%; object-fit:cover; }
+    .brand-text { font-size:.94rem; line-height:1.08; letter-spacing:.04em; font-weight:800; white-space:nowrap; }
+    .brand-text span { display:block; color:var(--silver); font-family:'DM Sans', sans-serif; font-size:.72rem; font-weight:500; text-transform:uppercase; letter-spacing:.14em; margin-top:.18rem; }
+    .nav-links { list-style:none; display:flex; align-items:center; gap:1.7rem; }
+    .nav-links a { text-decoration:none; color:var(--muted); font-size:.95rem; transition:.25s ease; }
+    .nav-links a:hover { color:var(--text); }
+    .nav-cta { background: linear-gradient(135deg, rgba(136,117,255,.92), rgba(99,216,242,.92)); color:#08111f !important; padding:.8rem 1.2rem; border-radius:999px; font-weight:800 !important; }
+    .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+    .hamburger span { width:24px; height:2px; border-radius:5px; background:var(--text); }
+
+    #hero { padding: 8.5rem 6% 4rem; min-height: 100vh; display:grid; grid-template-columns: .95fr 1.05fr; gap: 2.5rem; align-items:center; }
+    .hero-copy { position: relative; z-index:2; }
+    .hero-kicker { display:inline-flex; align-items:center; gap:.6rem; padding:.65rem 1rem; border-radius:999px; background: var(--grad-soft); border:1px solid rgba(255,255,255,.08); color:var(--silver); font-size:.76rem; font-weight:700; text-transform:uppercase; letter-spacing:.14em; margin-bottom: 1.25rem; }
+    .hero-kicker::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--pink); }
+    .hero-title { font-size: clamp(3rem, 5vw, 5rem); line-height:.98; letter-spacing:-.06em; margin-bottom: 1.15rem; font-weight:800; }
+    .hero-title .accent { background: linear-gradient(135deg, #f7fbff, #b7dff0, #9f9bff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+    .hero-sub { color: var(--muted); line-height:1.86; font-size:1.05rem; max-width: 620px; margin-bottom:1.7rem; }
+    .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom: 1.5rem; }
+    .hero-chips { display:flex; flex-wrap:wrap; gap:.7rem; }
+
+    .hero-panel { position:relative; min-height: 620px; }
+    .slider-shell { position:absolute; inset:0; overflow:hidden; border-radius:30px; border:1px solid rgba(255,255,255,.10); background: rgba(255,255,255,.02); box-shadow: var(--shadow); }
+    .slide { position:absolute; inset:0; opacity:0; transition: opacity .75s ease; pointer-events:none; }
+    .slide.active { opacity:1; pointer-events:auto; }
+    .slide-bg { position:absolute; inset:0; }
+    .slide-bg img { width:100%; height:100%; object-fit:cover; filter:brightness(.36) saturate(.92); }
+    .slide-bg::after { content:''; position:absolute; inset:0; background: linear-gradient(180deg, rgba(0,0,0,.08), rgba(8,13,23,.44) 30%, rgba(8,13,23,.84)); }
+    .slide-body { position:absolute; inset:auto 1.4rem 1.4rem 1.4rem; z-index:2; padding:1.35rem; border-radius:24px; background: rgba(7,12,21,.74); border:1px solid rgba(255,255,255,.08); backdrop-filter: blur(14px); }
+    .slide-badge { display:inline-flex; border-radius:999px; background: linear-gradient(135deg, rgba(136,117,255,.94), rgba(219,136,201,.94)); color:#09121f; padding:.48rem .8rem; font-size:.74rem; letter-spacing:.14em; text-transform:uppercase; font-weight:800; margin-bottom:.75rem; }
+    .slide-body h3 { font-size:1.55rem; margin-bottom:.55rem; }
+    .slide-body p { color:#d7dfea; line-height:1.75; margin-bottom:.9rem; }
+    .slide-list { list-style:none; display:grid; grid-template-columns: repeat(2, 1fr); gap:.55rem 1rem; }
+    .slide-list li { color: var(--silver); font-size:.9rem; line-height:1.52; display:flex; gap:.5rem; }
+    .slide-list li::before { content:'✓'; color: var(--cyan); font-weight:800; }
+    .slider-footer { position:absolute; left:1.3rem; right:1.3rem; bottom:.8rem; z-index:3; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .slider-dots { display:flex; gap:.55rem; }
+    .slider-dots button { width:11px; height:11px; border:none; border-radius:50%; cursor:pointer; background:rgba(255,255,255,.26); transition:.25s ease; }
+    .slider-dots button.active { width:28px; border-radius:999px; background: linear-gradient(135deg, var(--cyan), var(--purple)); }
+    .slider-nav { display:flex; gap:.55rem; }
+    .slider-nav button { width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.10); background:rgba(7,12,21,.72); color:var(--text); cursor:pointer; transition:.25s ease; }
+    .slider-nav button:hover { transform:translateY(-1px); border-color:rgba(136,117,255,.45); }
+
+    .hero-contact-bar { margin-top: 1.6rem; display:grid; grid-template-columns: repeat(3, 1fr); gap: .9rem; }
+    .contact-mini { padding: 1rem; border-radius: 20px; }
+    .contact-mini h4 { font-size: .78rem; text-transform: uppercase; letter-spacing: .12em; color: var(--silver); margin-bottom: .35rem; }
+    .contact-mini p, .contact-mini a { color: var(--text); text-decoration:none; line-height:1.5; font-size:.95rem; }
+
+    #services-overview { padding-top: 1rem; }
+    .overview-grid { display:grid; grid-template-columns: repeat(5, 1fr); gap:1rem; }
+    .overview-card { padding:1.05rem; border-radius:22px; position:relative; overflow:hidden; }
+    .overview-card::before { content:''; position:absolute; inset:0; background: linear-gradient(135deg, rgba(99,216,242,.08), rgba(136,117,255,.05), rgba(219,136,201,.05)); pointer-events:none; }
+    .overview-icon { width:48px; height:48px; border-radius:16px; display:grid; place-items:center; background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.06); font-size:1.25rem; margin-bottom:.8rem; position:relative; z-index:1; }
+    .overview-card h3 { font-size:.98rem; margin-bottom:.3rem; position:relative; z-index:1; }
+    .overview-card p { color:var(--muted); line-height:1.62; font-size:.88rem; position:relative; z-index:1; }
+
+    .split-grid { display:grid; grid-template-columns: 1fr 1fr; gap:3rem; align-items:center; }
+    .stack-visual { position:relative; min-height: 520px; }
+    .stack-main, .stack-small { position:absolute; border-radius:28px; overflow:hidden; border:1px solid rgba(255,255,255,.08); box-shadow: var(--shadow); }
+    .stack-main { inset:0 16% 0 0; }
+    .stack-small { width:45%; height:46%; right:0; bottom:1.3rem; }
+    .stack-main img, .stack-small img { width:100%; height:100%; object-fit:cover; }
+    .stack-badge { position:absolute; top:1rem; right:1rem; padding:.75rem 1rem; border-radius:999px; background: rgba(7,12,21,.82); border:1px solid rgba(255,255,255,.08); color:var(--silver); font-size:.75rem; letter-spacing:.13em; text-transform:uppercase; font-weight:800; }
+    .points-grid { display:grid; grid-template-columns: repeat(2, 1fr); gap:1rem; margin-top:1.6rem; }
+    .point-card { padding:1.15rem; border-radius:22px; }
+    .point-card h4 { color: var(--silver); font-size: .84rem; text-transform:uppercase; letter-spacing:.12em; margin-bottom:.45rem; }
+    .point-card p { color:var(--muted); line-height:1.72; font-size:.92rem; }
+
+    #services { background: linear-gradient(180deg, transparent, rgba(255,255,255,.01)); }
+    .services-head { display:flex; justify-content:space-between; align-items:end; gap:2rem; flex-wrap:wrap; margin-bottom: 2.2rem; }
+    .services-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:1.3rem; }
+    .service-card { overflow:hidden; border-radius: 26px; transition:.28s ease; }
+    .service-card:hover { transform:translateY(-6px); }
+    .service-media { height:220px; position:relative; overflow:hidden; }
+    .service-media img { width:100%; height:100%; object-fit:cover; filter:brightness(.56); transition:transform .6s ease; }
+    .service-card:hover .service-media img { transform:scale(1.05); }
+    .service-media::after { content:''; position:absolute; inset:0; background: linear-gradient(180deg, transparent, rgba(8,12,21,.86)); }
+    .service-icon { position:absolute; top:1rem; left:1rem; z-index:2; width:50px; height:50px; border-radius:16px; background:rgba(7,12,21,.68); border:1px solid rgba(255,255,255,.08); display:grid; place-items:center; font-size:1.28rem; }
+    .service-content { padding:1.3rem 1.3rem 1.45rem; }
+    .service-content h3 { font-size:1.18rem; margin-bottom:.55rem; }
+    .service-content p { color:var(--muted); line-height:1.74; font-size:.94rem; margin-bottom:.85rem; }
+    .service-list { list-style:none; display:grid; gap:.52rem; }
+    .service-list li { display:flex; gap:.5rem; color:var(--silver); font-size:.89rem; line-height:1.52; }
+    .service-list li::before { content:'→'; color: var(--pink); font-weight:700; }
+
+    #sectors .cards-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:1.1rem; margin-top: 2rem; }
+    .sector-card { overflow:hidden; border-radius: 22px; transition:.25s ease; }
+    .sector-card:hover { transform:translateY(-4px); }
+    .sector-card img { height:130px; object-fit:cover; filter:brightness(.64); }
+    .sector-card .card-body { padding:1rem 1.05rem 1.15rem; }
+    .sector-card h4 { margin-bottom:.35rem; font-size:.98rem; }
+    .sector-card p { color:var(--muted); line-height:1.62; font-size:.88rem; }
+
+    #solutions .cards-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:1.2rem; margin-top:2rem; }
+    .solution-card { padding:1.35rem; border-radius: 24px; }
+    .solution-badge { display:inline-flex; padding:.45rem .78rem; border-radius:999px; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); color:var(--silver); font-size:.72rem; text-transform:uppercase; letter-spacing:.12em; font-weight:800; margin-bottom:.8rem; }
+    .solution-card h3 { font-size:1.2rem; margin-bottom:.45rem; }
+    .solution-card p { color:var(--muted); line-height:1.74; font-size:.94rem; margin-bottom: .9rem; }
+    .solution-card ul { list-style:none; display:grid; gap:.55rem; }
+    .solution-card li { color:var(--silver); display:flex; gap:.5rem; line-height:1.52; font-size:.9rem; }
+    .solution-card li::before { content:'•'; color: var(--cyan); font-size:1.1rem; line-height:1; }
+    .solution-note { margin-top:.9rem; padding-top:.85rem; border-top:1px solid rgba(255,255,255,.08); color:var(--muted); font-size:.84rem; }
+
+    #why .why-grid { display:grid; grid-template-columns: .95fr 1.05fr; gap:3rem; align-items:center; }
+    .why-points { display:grid; gap:1rem; }
+    .why-item { display:flex; gap:1rem; padding:1rem 1.05rem; border-radius:22px; }
+    .why-number { min-width:42px; font-size:1.8rem; line-height:1; color: rgba(136,117,255,.45); font-weight:800; }
+    .why-item h4 { font-size:1rem; margin-bottom:.28rem; }
+    .why-item p { color:var(--muted); line-height:1.68; font-size:.91rem; }
+    .collage { position:relative; min-height:500px; }
+    .collage-main, .collage-top, .collage-bottom { position:absolute; overflow:hidden; border-radius:28px; border:1px solid rgba(255,255,255,.08); box-shadow:var(--shadow); }
+    .collage-main { inset:0 10% 10% 0; }
+    .collage-top { width:42%; height:42%; top:0; right:0; }
+    .collage-bottom { width:34%; height:31%; right:6%; bottom:0; }
+    .collage img { width:100%; height:100%; object-fit:cover; }
+
+    #process .process-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap:1rem; margin-top:2rem; }
+    .process-card { padding:1.2rem; border-radius:22px; }
+    .process-step { width:42px; height:42px; border-radius:50%; display:grid; place-items:center; margin-bottom:.8rem; background:linear-gradient(135deg, rgba(99,216,242,.16), rgba(136,117,255,.16)); border:1px solid rgba(255,255,255,.08); color:var(--silver); font-weight:800; }
+    .process-card h4 { margin-bottom:.35rem; font-size:1rem; }
+    .process-card p { color:var(--muted); line-height:1.67; font-size:.9rem; }
+
+    #cta .cta-wrap { position:relative; overflow:hidden; border-radius:32px; padding:4rem 2rem; border:1px solid rgba(255,255,255,.08); box-shadow: var(--shadow); }
+    .cta-bg { position:absolute; inset:0; }
+    .cta-bg img { width:100%; height:100%; object-fit:cover; filter:brightness(.22) saturate(.86); }
+    #cta .cta-wrap::after { content:''; position:absolute; inset:0; background: linear-gradient(135deg, rgba(5,8,13,.9), rgba(12,21,34,.76), rgba(136,117,255,.22)); }
+    .cta-content { position:relative; z-index:2; max-width:780px; margin:0 auto; text-align:center; }
+    .cta-content h2 { font-size: clamp(2rem, 3vw, 2.9rem); margin-bottom:1rem; }
+    .cta-content p { color:#dbe3ee; line-height:1.82; margin-bottom:1.4rem; }
+
+    #contact .contact-grid { display:grid; grid-template-columns: 1fr 1fr; gap:1.6rem; margin-top:2rem; }
+    .contact-panel, .form-panel { padding:1.35rem; border-radius:26px; }
+    .contact-list { display:grid; gap:.9rem; margin-bottom:1rem; }
+    .contact-card { display:flex; gap:.9rem; align-items:start; padding:1rem; border-radius:20px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); }
+    .contact-icon { width:48px; height:48px; border-radius:16px; display:grid; place-items:center; background: linear-gradient(135deg, rgba(99,216,242,.12), rgba(136,117,255,.12)); border:1px solid rgba(255,255,255,.08); font-size:1.1rem; flex-shrink:0; }
+    .contact-card h4 { color:var(--silver); font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; margin-bottom:.28rem; }
+    .contact-card p, .contact-card a { color:var(--text); text-decoration:none; line-height:1.55; font-size:.94rem; }
+    .contact-map { position:relative; border-radius:22px; overflow:hidden; height:210px; border:1px solid rgba(255,255,255,.08); }
+    .contact-map img { width:100%; height:100%; object-fit:cover; filter:brightness(.58); }
+    .contact-map span { position:absolute; left:1rem; bottom:1rem; padding:.7rem .95rem; border-radius:999px; background:rgba(7,12,21,.72); border:1px solid rgba(255,255,255,.08); color:var(--silver); font-weight:700; }
+    .form-grid { display:grid; gap:1rem; }
+    .form-row { display:grid; grid-template-columns: 1fr 1fr; gap:1rem; }
+    .form-grid label { display:block; margin-bottom:.4rem; color:var(--silver); font-size:.82rem; }
+    .form-grid input, .form-grid select, .form-grid textarea { width:100%; border-radius:16px; border:1px solid rgba(255,255,255,.09); background:rgba(255,255,255,.03); color:var(--text); padding:.92rem 1rem; font:inherit; }
+    .form-grid textarea { min-height:160px; resize:vertical; }
+    .form-grid input:focus, .form-grid select:focus, .form-grid textarea:focus { outline:none; border-color: rgba(136,117,255,.48); box-shadow:0 0 0 3px rgba(136,117,255,.12); }
+    .form-actions { display:flex; gap:.85rem; flex-wrap:wrap; }
+    .submit-note { color:var(--muted); font-size:.84rem; line-height:1.6; margin-top:.15rem; }
+
+    footer { padding:3rem 6% 2rem; background:#05070b; border-top:1px solid rgba(255,255,255,.06); }
+    .footer-grid { display:grid; grid-template-columns: 1.35fr 1fr 1fr; gap:2rem; margin-bottom:1.9rem; }
+    .footer-brand p, .footer-col a { color:var(--muted); line-height:1.76; text-decoration:none; font-size:.92rem; }
+    .footer-col h5 { color:var(--silver); text-transform:uppercase; letter-spacing:.14em; font-size:.82rem; margin-bottom:.95rem; }
+    .footer-col ul { list-style:none; display:grid; gap:.45rem; }
+    .footer-bottom { border-top:1px solid rgba(255,255,255,.08); padding-top:1.1rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; color:#8395ad; font-size:.87rem; }
+
+    @media (max-width: 1180px) {
+      #hero, .split-grid, #why .why-grid, #contact .contact-grid { grid-template-columns: 1fr; }
+      .hero-panel { min-height: 580px; }
+      .overview-grid { grid-template-columns: repeat(3, 1fr); }
+      .services-grid, #sectors .cards-grid, #solutions .cards-grid, #process .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero-contact-bar { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      nav { padding: .85rem 4%; }
+      section { padding: 5rem 4%; }
+      #hero { padding: 7.8rem 4% 3rem; }
+      .nav-links { display:none; position:absolute; top:100%; left:0; right:0; flex-direction:column; align-items:flex-start; gap:1rem; padding:1.2rem 4%; background: rgba(6,10,16,.97); border-bottom:1px solid rgba(255,255,255,.06); }
+      .nav-links.open { display:flex; }
+      .hamburger { display:flex; }
+      .hero-title { font-size: clamp(2.6rem, 12vw, 4rem); }
+      .slide-list { grid-template-columns: 1fr; }
+      .overview-grid, .services-grid, #sectors .cards-grid, #solutions .cards-grid, #process .process-grid, .points-grid, .footer-grid, .form-row { grid-template-columns: 1fr; }
+      .hero-panel { min-height: 600px; }
+      .brand-text { white-space:normal; }
+    }
+  
+
+/* ===== QA MOBILE RESPONSIVE PATCH — FINAL =====
+   Purpose: keep the attached design/content intact, but improve mobile UX.
+   Fixes: oversized hero text, awkward word breaks, excessive mobile chips,
+   slide control sizing, slider spacing, grid stacking, and small-screen overflow.
+*/
+html { -webkit-text-size-adjust: 100%; }
+body { min-width: 320px; }
+img, video, canvas, svg { max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; }
+
+/* Do not let headings break in the middle of words on mobile. */
+h1, h2, h3, h4, .hero-title, .section-title, .brand-text {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+}
+p, a, li, span, .hero-sub, .section-sub {
+  overflow-wrap: break-word;
+}
+
+.nav-links a,
+.btn,
+.hamburger,
+.slider-nav button,
+.slider-dots button {
+  touch-action: manipulation;
+}
+
+@media (max-width: 1180px) {
+  #hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding-top: 7.6rem;
+  }
+  .hero-copy {
+    max-width: 900px;
+  }
+  .hero-panel {
+    min-height: 600px;
+  }
+  .slider-shell {
+    position: relative;
+    min-height: 600px;
+  }
+  .overview-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .split-grid,
+  #why .why-grid,
+  #contact .contact-grid { grid-template-columns: 1fr; }
+  .services-grid,
+  #sectors .cards-grid,
+  #solutions .cards-grid,
+  #process .process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .stack-visual,
+  .collage {
+    width: 100%;
+    max-width: 840px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 900px) {
+  nav {
+    padding: .78rem 4%;
+  }
+  .nav-logo {
+    width: 48px;
+    height: 48px;
+  }
+  .brand-text {
+    white-space: normal;
+    max-width: calc(100vw - 118px);
+    font-size: .8rem;
+    line-height: 1.12;
+    letter-spacing: .02em;
+  }
+  .brand-text span {
+    font-size: .58rem;
+    letter-spacing: .08em;
+  }
+  .hamburger {
+    display: flex;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 14px;
+    background: rgba(255,255,255,.035);
+    flex-shrink: 0;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + .45rem);
+    left: 4%;
+    right: 4%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: .35rem;
+    padding: .75rem;
+    background: rgba(6,10,16,.98);
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 18px;
+    box-shadow: 0 22px 55px rgba(0,0,0,.38);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links li { width: 100%; }
+  .nav-links a {
+    display: flex;
+    width: 100%;
+    min-height: 44px;
+    align-items: center;
+    padding: .75rem .85rem;
+    border-radius: 13px;
+    background: rgba(255,255,255,.025);
+  }
+  .nav-cta {
+    justify-content: center;
+    margin-top: .25rem;
+  }
+}
+
+@media (max-width: 780px) {
+  section { padding: 4.4rem 4%; }
+
+  #hero {
+    padding: 6.7rem 4% 3rem;
+    gap: 1.65rem;
+  }
+
+  .hero-kicker {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    line-height: 1.45;
+    font-size: .64rem;
+    letter-spacing: .08em;
+    padding: .65rem .85rem;
+  }
+
+  .hero-title {
+    font-size: clamp(2.05rem, 10.2vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    max-width: 11ch;
+  }
+
+  .hero-title .accent {
+    display: inline;
+  }
+
+  .hero-sub,
+  .section-sub {
+    font-size: .95rem;
+    line-height: 1.68;
+  }
+
+  .section-title {
+    font-size: clamp(1.7rem, 7.2vw, 2.25rem);
+    line-height: 1.12;
+    letter-spacing: -.02em;
+  }
+
+  .hero-actions,
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .75rem;
+  }
+
+  .btn {
+    width: 100%;
+    min-height: 46px;
+    padding: .9rem 1rem;
+  }
+
+  /* Hide the non-essential trust chips on mobile as requested. */
+  .hero-chips {
+    display: none !important;
+  }
+
+  .hero-contact-bar {
+    grid-template-columns: 1fr;
+    margin-top: 1rem;
+  }
+
+  .contact-mini {
+    padding: .88rem 1rem;
+  }
+
+  .overview-grid,
+  .services-grid,
+  #sectors .cards-grid,
+  #solutions .cards-grid,
+  #process .process-grid,
+  .points-grid,
+  .footer-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel {
+    min-height: auto;
+  }
+
+  .slider-shell {
+    min-height: 650px;
+    border-radius: 24px;
+  }
+
+  .slide-body {
+    left: .9rem;
+    right: .9rem;
+    bottom: 3.9rem;
+    padding: 1rem;
+    border-radius: 20px;
+    max-height: calc(100% - 5.4rem);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .slide-badge {
+    font-size: .63rem;
+    letter-spacing: .09em;
+    padding: .4rem .65rem;
+  }
+
+  .slide-body h3 {
+    font-size: 1.18rem;
+    line-height: 1.2;
+    margin-bottom: .45rem;
+  }
+
+  .slide-body p {
+    font-size: .88rem;
+    line-height: 1.58;
+    margin-bottom: .7rem;
+  }
+
+  .slide-list {
+    grid-template-columns: 1fr;
+    gap: .38rem;
+  }
+
+  .slide-list li {
+    font-size: .82rem;
+    line-height: 1.45;
+  }
+
+  .slider-footer {
+    left: .9rem;
+    right: .9rem;
+    bottom: .75rem;
+  }
+
+  .slider-dots {
+    gap: .38rem;
+  }
+
+  .slider-dots button {
+    width: 8px;
+    height: 8px;
+    min-height: 8px;
+  }
+
+  .slider-dots button.active {
+    width: 22px;
+  }
+
+  .slider-nav {
+    gap: .4rem;
+  }
+
+  .slider-nav button {
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+    font-size: .9rem;
+  }
+
+  .stack-visual,
+  .collage {
+    min-height: 420px;
+  }
+
+  .stack-main,
+  .collage-main {
+    inset: 0 0 30% 0;
+  }
+
+  .stack-small,
+  .collage-top {
+    width: 58%;
+    height: 36%;
+    right: 0;
+    bottom: 0;
+    top: auto;
+  }
+
+  .collage-bottom {
+    width: 46%;
+    height: 28%;
+    left: 0;
+    right: auto;
+    bottom: 4%;
+  }
+
+  .stack-badge {
+    top: .75rem;
+    right: .75rem;
+    font-size: .62rem;
+    padding: .55rem .7rem;
+  }
+
+  .services-head {
+    align-items: flex-start;
+  }
+
+  .service-media,
+  .sector-card img {
+    height: 205px;
+  }
+
+  .why-item {
+    gap: .8rem;
+  }
+
+  .contact-map {
+    height: 190px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 480px) {
+  nav { padding: .7rem 3.5%; }
+  .nav-logo { width: 40px; height: 40px; }
+  .brand-text {
+    max-width: calc(100vw - 104px);
+    font-size: .66rem;
+    letter-spacing: .01em;
+  }
+  .brand-text span {
+    font-size: .5rem;
+    letter-spacing: .065em;
+  }
+  .hamburger {
+    width: 40px;
+    height: 40px;
+  }
+  section { padding: 4rem 3.5%; }
+  #hero { padding: 6.1rem 3.5% 2.7rem; }
+
+  .hero-kicker {
+    font-size: .58rem;
+    letter-spacing: .065em;
+    padding: .58rem .75rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.9rem, 9.4vw, 2.55rem);
+    max-width: 10ch;
+  }
+
+  .hero-sub,
+  .section-sub {
+    font-size: .91rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.55rem, 7vw, 2.05rem);
+  }
+
+  .slider-shell {
+    min-height: 620px;
+    border-radius: 22px;
+  }
+
+  .slide-body {
+    left: .72rem;
+    right: .72rem;
+    bottom: 3.7rem;
+    padding: .85rem;
+    max-height: calc(100% - 5rem);
+  }
+
+  .slide-badge {
+    font-size: .56rem;
+  }
+
+  .slide-body h3 {
+    font-size: 1.02rem;
+  }
+
+  .slide-body p,
+  .slide-list li {
+    font-size: .78rem;
+  }
+
+  .slider-footer {
+    left: .75rem;
+    right: .75rem;
+  }
+
+  .slider-nav button {
+    width: 31px;
+    height: 31px;
+    min-height: 31px;
+  }
+
+  .slider-dots button {
+    width: 7px;
+    height: 7px;
+    min-height: 7px;
+  }
+
+  .slider-dots button.active {
+    width: 18px;
+  }
+
+  .stack-visual,
+  .collage {
+    min-height: 350px;
+  }
+
+  .service-media,
+  .sector-card img {
+    height: 185px;
+  }
+
+  .contact-card,
+  .why-item {
+    flex-direction: column;
+  }
+
+  .why-number {
+    min-width: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-title { font-size: 1.78rem; }
+  .slider-shell { min-height: 660px; }
+  .slide-body p,
+  .slide-list li { font-size: .74rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+  
+/* QA micro-fix: keep hero words intact on narrow phones */
+@media (max-width: 780px) {
+  .hero-title {
+    max-width: 100%;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+}
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: clamp(1.95rem, 8.2vw, 2.35rem);
+    max-width: 100%;
+  }
+}
+@media (max-width: 360px) {
+  .hero-title { font-size: 1.82rem; }
+}
+
+  </style>
+</head>
+<body>
+  <nav id="navbar">
+    <a class="nav-brand" href="#hero">
+      <div class="nav-logo"><img src="data:image/jpeg;base64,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/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A7+EUAhBj5oN//wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A6QJxxjx4ErgNP/8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AKWbtRN4JyRFWfP/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/FeecE8uAkCNn+//AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8AkL9p3/8AooH3tFW//wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD6ibKv/wD9b/cC3TX/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wA79JnyAfb8dgdb/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP3StgHtUHJGvrf/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD7vKbLze4R8Qv/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wDMHR55uPXP/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AI7qlf8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wAFX64+o1SwolL3y7X+mrz8Iv6qZyhY18er2v8A/wD/AP8AptBUVzqQV/kr3v1s8/oqd/JgC/mD2L70Vo4X/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AOvyoXv+1cwzu+L1Zetf+r1OpKy3lz/v8N+P3/8A/wD/AP8A+++vtu++/wD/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" alt="JERM Tech &amp; Security Solutions logo"></div>
+      <div class="brand-text">JERM TECH &amp; SECURITY <span>Solutions (Pvt) Ltd</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#sectors">Sectors</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleNav()"><span></span><span></span><span></span></div>
+  </nav>
+
+  <section id="hero">
+    <div class="hero-copy reveal visible">
+      <div class="hero-kicker">Trusted Technology • Security • Power Solutions</div>
+      <h1 class="hero-title">Secure. Connected.<br><span class="accent">Professionally Delivered.</span></h1>
+      <p class="hero-sub">JERM Tech &amp; Security Solutions (Pvt) Ltd delivers dependable IT services, security systems, access control, and solar solutions for homes, businesses, and institutions across Zimbabwe. This client-ready version presents the company with a more premium, corporate, and deployment-ready look and feel.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#services">Explore Services</a>
+        <a class="btn btn-secondary" href="#contact">Request a Quote</a>
+      </div>
+      <div class="hero-chips">
+        <span class="pill">Mutare based • Serving Zimbabwe</span>
+        <span class="pill">IT • Security • Solar under one partner</span>
+        <span class="pill">Tailored site assessments available</span>
+      </div>
+      <div class="hero-contact-bar">
+        <div class="contact-mini glass"><h4>Call</h4><a href="tel:+263772249179">+263 772 249 179</a></div>
+        <div class="contact-mini glass"><h4>WhatsApp</h4><a href="https://wa.me/263713162241">+263 713 162 241</a></div>
+        <div class="contact-mini glass"><h4>Email</h4><a href="mailto:jermtech@gmail.com">jermtech@gmail.com</a></div>
+      </div>
+    </div>
+
+    <div class="hero-panel reveal visible">
+      <div class="slider-shell">
+        <article class="slide active">
+          <div class="slide-bg"><img data-fallback-label="IT Services" src="https://images.unsplash.com/photo-1516321310764-8d1fc6f04d14?auto=format&fit=crop&w=1600&q=80" alt="IT services team"></div>
+          <div class="slide-body">
+            <span class="slide-badge">IT Services</span>
+            <h3>Reliable IT Support &amp; Infrastructure</h3>
+            <p>Professional IT solutions for homes, SMEs, schools, and institutions — designed to improve performance, reduce downtime, and support everyday operations.</p>
+            <ul class="slide-list">
+              <li>Computer sales, setup, and maintenance</li>
+              <li>Software installation and support</li>
+              <li>LAN and Wi‑Fi network deployment</li>
+              <li>Printer setup, toners, and refills</li>
+              <li>Data backup and recovery support</li>
+              <li>On-site and remote support options</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="slide-bg"><img data-fallback-label="CCTV" src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?auto=format&fit=crop&w=1600&q=80" alt="CCTV monitoring"></div>
+          <div class="slide-body">
+            <span class="slide-badge">CCTV &amp; Surveillance</span>
+            <h3>Modern Monitoring for Better Visibility</h3>
+            <p>High-quality surveillance solutions for residential, commercial, and industrial environments — supporting security, accountability, and operational oversight.</p>
+            <ul class="slide-list">
+              <li>Indoor and outdoor HD cameras</li>
+              <li>Night vision and motion detection</li>
+              <li>Remote viewing from mobile devices</li>
+              <li>Recording and storage configuration</li>
+              <li>Commercial premises monitoring</li>
+              <li>Optional maintenance support</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="slide-bg"><img data-fallback-label="Access Control" src="https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=1600&q=80" alt="Access control and alarms"></div>
+          <div class="slide-body">
+            <span class="slide-badge">Alarm &amp; Access Control</span>
+            <h3>Controlled Entry and Site Protection</h3>
+            <p>Alarm systems, biometric entry, card access, and staff attendance solutions that help strengthen access governance and physical security.</p>
+            <ul class="slide-list">
+              <li>House and commercial alarm systems</li>
+              <li>Biometric and card access control</li>
+              <li>Attendance-linked access solutions</li>
+              <li>Vehicle alarm and immobiliser support</li>
+              <li>Risk-based site recommendations</li>
+              <li>Professional installation and setup</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="slide-bg"><img data-fallback-label="Solar" src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80" alt="Solar energy installation"></div>
+          <div class="slide-body">
+            <span class="slide-badge">Solar Energy</span>
+            <h3>Power Continuity for Homes and Businesses</h3>
+            <p>Solar installations tailored to local load requirements, helping clients reduce grid dependency and improve operational resilience.</p>
+            <ul class="slide-list">
+              <li>Residential and business solar systems</li>
+              <li>Inverters, batteries, and backup design</li>
+              <li>Load assessment and planning</li>
+              <li>Commercial and institutional solutions</li>
+              <li>Monitoring and performance support</li>
+              <li>After-installation technical assistance</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="slide">
+          <div class="slide-bg"><img data-fallback-label="Support" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80" alt="Support consultation team"></div>
+          <div class="slide-body">
+            <span class="slide-badge">Support &amp; Consultation</span>
+            <h3>Responsive Service and Ongoing Guidance</h3>
+            <p>JERM combines technical delivery with practical after-sales support, site assessments, and guidance to help clients make the right choices for their environment and budget.</p>
+            <ul class="slide-list">
+              <li>Pre-sales consultation and advice</li>
+              <li>Support contracts for ongoing needs</li>
+              <li>Scheduled maintenance visits</li>
+              <li>Technical troubleshooting and upgrades</li>
+              <li>Tailored quotations after site survey</li>
+              <li>Client-focused service delivery</li>
+            </ul>
+          </div>
+        </article>
+
+        <div class="slider-footer">
+          <div class="slider-dots">
+            <button class="active" aria-label="Slide 1"></button>
+            <button aria-label="Slide 2"></button>
+            <button aria-label="Slide 3"></button>
+            <button aria-label="Slide 4"></button>
+            <button aria-label="Slide 5"></button>
+          </div>
+          <div class="slider-nav">
+            <button type="button" id="prevSlide">←</button>
+            <button type="button" id="nextSlide">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services-overview">
+    <div class="container overview-grid">
+      <div class="overview-card glass reveal"><div class="overview-icon">🖥️</div><h3>IT Services</h3><p>Devices, repairs, software support, connectivity, and business IT assistance.</p></div>
+      <div class="overview-card glass reveal"><div class="overview-icon">📹</div><h3>CCTV</h3><p>Professional surveillance solutions for homes, offices, retail, and industrial sites.</p></div>
+      <div class="overview-card glass reveal"><div class="overview-icon">🚨</div><h3>Alarm Systems</h3><p>Residential and commercial alarm installations designed for stronger protection.</p></div>
+      <div class="overview-card glass reveal"><div class="overview-icon">🛂</div><h3>Access Control</h3><p>Biometric, card, and attendance-linked access management solutions.</p></div>
+      <div class="overview-card glass reveal"><div class="overview-icon">☀️</div><h3>Solar Solutions</h3><p>Solar panels, batteries, inverters, and backup-oriented system design.</p></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container split-grid">
+      <div class="stack-visual reveal">
+        <div class="stack-main"><img data-fallback-label="Professional Team" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80" alt="Professional technical team"></div>
+        <div class="stack-small"><img data-fallback-label="Engineer" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Technician assisting client"></div>
+        <div class="stack-badge">Mutare • Zimbabwe</div>
+      </div>
+      <div class="reveal">
+        <div class="section-kicker">Who We Are</div>
+        <h2 class="section-title">A One-Stop Technology, Security &amp; Solar Partner</h2>
+        <p class="section-sub">JERM Tech &amp; Security Solutions (Pvt) Ltd is a Zimbabwean company delivering dependable and practical solutions in IT, security, and solar energy. The business is positioned to serve residential, commercial, and institutional clients who need local support, professional installation, and a trusted service partner.</p>
+        <div class="points-grid">
+          <div class="point-card glass"><h4>Vision</h4><p>To be a leading and trusted provider of IT, security, connectivity, and solar power solutions in Zimbabwe.</p></div>
+          <div class="point-card glass"><h4>Mission</h4><p>To deliver affordable, reliable, and innovative solutions that enhance security, connectivity, and energy independence.</p></div>
+          <div class="point-card glass"><h4>Market Fit</h4><p>The service mix reflects practical Zimbabwean needs: power continuity, site protection, dependable support, and scalable technology.</p></div>
+          <div class="point-card glass"><h4>Client Approach</h4><p>Each engagement starts with understanding the environment, requirement, and budget before recommending a suitable solution.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <div class="services-head reveal">
+        <div>
+          <div class="section-kicker">Services</div>
+          <h2 class="section-title">Our Core Service Areas</h2>
+        </div>
+        <p class="section-sub">The service portfolio is presented clearly for client-facing use, helping visitors understand the breadth of JERM’s capabilities without internal notes or draft-language distractions.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card glass reveal">
+          <div class="service-media"><div class="service-icon">🖥️</div><img data-fallback-label="IT Services" src="https://images.unsplash.com/photo-1516321310764-8d1fc6f04d14?auto=format&fit=crop&w=1200&q=80" alt="IT services"></div>
+          <div class="service-content"><h3>IT Products &amp; Services</h3><p>End-to-end IT solutions to support homes, offices, schools, and institutions with reliable systems and reduced downtime.</p><ul class="service-list"><li>Computer sales and setup</li><li>Software installation and support</li><li>Networking — LAN and Wi‑Fi</li><li>Printer support and consumables</li><li>Data backup and recovery support</li><li>On-site and remote technical support</li></ul></div>
+        </article>
+        <article class="service-card glass reveal">
+          <div class="service-media"><div class="service-icon">🔒</div><img data-fallback-label="Security Solutions" src="https://images.unsplash.com/photo-1516321165247-4aa89a48be28?auto=format&fit=crop&w=1200&q=80" alt="Security systems"></div>
+          <div class="service-content"><h3>Security Solutions</h3><p>Security technology designed to protect property, assets, people, and access points across different environments.</p><ul class="service-list"><li>HD CCTV surveillance</li><li>Alarm systems for home and business</li><li>Biometric and card access control</li><li>Vehicle alarm and immobiliser options</li><li>Remote viewing and monitoring support</li><li>Maintenance and system health checks</li></ul></div>
+        </article>
+        <article class="service-card glass reveal">
+          <div class="service-media"><div class="service-icon">☀️</div><img data-fallback-label="Solar Energy" src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=80" alt="Solar energy"></div>
+          <div class="service-content"><h3>Solar Energy Solutions</h3><p>Professionally installed solar systems that help reduce outages, improve resilience, and support day-to-day operations.</p><ul class="service-list"><li>Residential solar systems</li><li>Business and institutional solar solutions</li><li>Battery and inverter integration</li><li>Load assessment and system sizing</li><li>Monitoring support</li><li>After-sales maintenance assistance</li></ul></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="sectors">
+    <div class="container">
+      <div class="reveal" style="text-align:center;">
+        <div class="section-kicker" style="justify-content:center;">Industries We Serve</div>
+        <h2 class="section-title">Built for Different Operating Environments</h2>
+        <p class="section-sub" style="margin:0 auto;">JERM’s services can be adapted to residential, commercial, institutional, and specialist environments.</p>
+      </div>
+      <div class="cards-grid">
+        <article class="sector-card glass reveal"><img data-fallback-label="Residential" src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=700&q=80" alt="Residential"><div class="card-body"><h4>Residential</h4><p>Smart security, dependable IT support, and backup power solutions for homes and estates.</p></div></article>
+        <article class="sector-card glass reveal"><img data-fallback-label="Corporate" src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" alt="Corporate"><div class="card-body"><h4>SMEs &amp; Corporates</h4><p>IT infrastructure, surveillance, and controlled access for business continuity and site protection.</p></div></article>
+        <article class="sector-card glass reveal"><img data-fallback-label="Schools" src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=700&q=80" alt="Schools"><div class="card-body"><h4>Schools &amp; Institutions</h4><p>Computer labs, connectivity, access control, and campus safety support for education settings.</p></div></article>
+        <article class="sector-card glass reveal"><img data-fallback-label="Healthcare" src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=700&q=80" alt="Healthcare"><div class="card-body"><h4>Healthcare</h4><p>Reliable IT, monitored security, and power continuity support for critical environments.</p></div></article>
+        <article class="sector-card glass reveal"><img data-fallback-label="Fuel Station" src="https://images.unsplash.com/photo-1558618047-f4e3b68f9d0b?auto=format&fit=crop&w=700&q=80" alt="Fuel Stations"><div class="card-body"><h4>Fuel Stations</h4><p>Forecourt surveillance, alarm integration, and security-focused setups for high-risk sites.</p></div></article>
+        <article class="sector-card glass reveal"><img data-fallback-label="Finance" src="https://images.unsplash.com/photo-1541354329998-f4d9a9f9297f?auto=format&fit=crop&w=700&q=80" alt="Finance"><div class="card-body"><h4>Banks &amp; Finance</h4><p>Surveillance, controlled entry, and visibility solutions for regulated and security-sensitive premises.</p></div></article>
+        <article class="sector-card glass reveal"><img data-fallback-label="Mining" src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?auto=format&fit=crop&w=700&q=80" alt="Mining"><div class="card-body"><h4>Mining</h4><p>Rugged systems and perimeter-oriented solutions suited for remote or demanding conditions.</p></div></article>
+        <article class="sector-card glass reveal"><img data-fallback-label="Retail" src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=700&q=80" alt="Retail"><div class="card-body"><h4>Retail &amp; Commercial Sites</h4><p>Security visibility, POS-area monitoring, and practical technology support for trading environments.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="solutions">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-kicker">Solution Packages</div>
+        <h2 class="section-title">Structured Around Client Needs</h2>
+        <p class="section-sub">Instead of using volatile public pricing, this version is more market-realistic for deployment: packages are positioned by client type, while quotations are tailored after assessment.</p>
+      </div>
+      <div class="cards-grid">
+        <article class="solution-card glass reveal">
+          <span class="solution-badge">Residential</span>
+          <h3>Home Solutions</h3>
+          <p>For households looking for practical IT, surveillance, alarms, and solar backup support.</p>
+          <ul>
+            <li>Home IT setup and troubleshooting</li>
+            <li>Residential CCTV and alarms</li>
+            <li>Access control for gates and homes</li>
+            <li>Small solar backup solutions</li>
+            <li>Tailored support based on site needs</li>
+          </ul>
+          <div class="solution-note">Quotation based on property size, desired coverage, and equipment scope.</div>
+        </article>
+        <article class="solution-card glass reveal">
+          <span class="solution-badge">Business</span>
+          <h3>Business Solutions</h3>
+          <p>For SMEs and commercial environments that need integrated technology, security, and support.</p>
+          <ul>
+            <li>Office IT infrastructure and networking</li>
+            <li>Commercial CCTV and alarms</li>
+            <li>Biometric and card access control</li>
+            <li>Business solar and backup options</li>
+            <li>Maintenance and support arrangements</li>
+          </ul>
+          <div class="solution-note">Recommended where uptime, visibility, and site control are business priorities.</div>
+        </article>
+        <article class="solution-card glass reveal">
+          <span class="solution-badge">Institutional</span>
+          <h3>Institutional &amp; Enterprise Solutions</h3>
+          <p>For schools, healthcare sites, larger businesses, and specialised environments with broader requirements.</p>
+          <ul>
+            <li>Multi-area surveillance and control systems</li>
+            <li>Scalable networking and infrastructure</li>
+            <li>Solar solutions for continuity planning</li>
+            <li>Structured access and attendance solutions</li>
+            <li>Consultative delivery and phased rollout</li>
+          </ul>
+          <div class="solution-note">Ideal for organisations needing site surveys, phased implementation, and long-term support.</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="container why-grid">
+      <div class="reveal">
+        <div class="section-kicker">Why JERM</div>
+        <h2 class="section-title">What Sets the Business Apart</h2>
+        <div class="why-points">
+          <div class="why-item glass"><div class="why-number">01</div><div><h4>Integrated Offering</h4><p>Clients can source IT, security, and solar solutions from one provider, simplifying coordination and support.</p></div></div>
+          <div class="why-item glass"><div class="why-number">02</div><div><h4>Local Understanding</h4><p>Being based in Mutare supports a grounded understanding of client realities, including backup power and practical site protection needs.</p></div></div>
+          <div class="why-item glass"><div class="why-number">03</div><div><h4>Tailored Delivery</h4><p>Recommendations are shaped around the site, requirement, and available budget rather than a one-size-fits-all approach.</p></div></div>
+          <div class="why-item glass"><div class="why-number">04</div><div><h4>Professional Client Experience</h4><p>This website version presents the company with a cleaner, more premium image suitable for live client-facing deployment.</p></div></div>
+        </div>
+      </div>
+      <div class="collage reveal">
+        <div class="collage-main"><img data-fallback-label="Professional Team" src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80" alt="Professional team"></div>
+        <div class="collage-top"><img data-fallback-label="Technician" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Technician"></div>
+        <div class="collage-bottom"><img data-fallback-label="Access" src="https://images.unsplash.com/photo-1563770660941-20978e870e26?auto=format&fit=crop&w=900&q=80" alt="Access control"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <div class="reveal" style="text-align:center;">
+        <div class="section-kicker" style="justify-content:center;">How We Work</div>
+        <h2 class="section-title">A Simple Client Journey</h2>
+        <p class="section-sub" style="margin:0 auto;">The process below makes the site more deployment-ready by showing potential clients what happens after first contact.</p>
+      </div>
+      <div class="process-grid">
+        <div class="process-card glass reveal"><div class="process-step">1</div><h4>Consult</h4><p>We understand the requirement, environment, and business or household need.</p></div>
+        <div class="process-card glass reveal"><div class="process-step">2</div><h4>Assess</h4><p>Where required, a site visit or technical assessment informs the recommended solution.</p></div>
+        <div class="process-card glass reveal"><div class="process-step">3</div><h4>Quote</h4><p>A tailored quotation is prepared based on scope, equipment, and implementation approach.</p></div>
+        <div class="process-card glass reveal"><div class="process-step">4</div><h4>Deliver &amp; Support</h4><p>Installation, configuration, handover, and ongoing support are provided as agreed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta">
+    <div class="container">
+      <div class="cta-wrap">
+        <div class="cta-bg"><img data-fallback-label="Consultation" src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80" alt="Consultation"></div>
+        <div class="cta-content reveal visible">
+          <div class="section-kicker" style="justify-content:center;">Ready to Talk?</div>
+          <h2>Protect, Connect &amp; Power Your Environment</h2>
+          <p>Whether you need a CCTV solution, access control, IT support, or a solar backup system, JERM Tech &amp; Security Solutions is ready to discuss a solution aligned to your site and requirements.</p>
+          <div class="hero-actions" style="justify-content:center; margin-bottom:0;">
+            <a href="#contact" class="btn btn-primary">Request a Consultation</a>
+            <a href="https://wa.me/263713162241" class="btn btn-secondary">WhatsApp Us</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-kicker">Contact</div>
+        <h2 class="section-title">Request a Quote or Site Assessment</h2>
+        <p class="section-sub">This contact section is set up in a deployment-friendly way. The enquiry form can send a structured message via WhatsApp, making it immediately usable even before a backend form service is connected.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-panel glass reveal">
+          <div class="contact-list">
+            <div class="contact-card"><div class="contact-icon">📞</div><div><h4>Phone</h4><a href="tel:+263772249179">+263 772 249 179</a></div></div>
+            <div class="contact-card"><div class="contact-icon">💬</div><div><h4>WhatsApp</h4><a href="https://wa.me/263713162241">+263 713 162 241</a></div></div>
+            <div class="contact-card"><div class="contact-icon">✉️</div><div><h4>Email</h4><a href="mailto:jermtech@gmail.com">jermtech@gmail.com</a></div></div>
+            <div class="contact-card"><div class="contact-icon">📍</div><div><h4>Address</h4><p>8 Derera Close, Nyakamete, Mutare, Zimbabwe</p></div></div>
+          </div>
+          <div class="contact-map">
+            <img data-fallback-label="Mutare" src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=80" alt="Mutare location">
+            <span>Mutare, Zimbabwe</span>
+          </div>
+        </div>
+        <div class="form-panel glass reveal">
+          <form class="form-grid" id="enquiryForm">
+            <div class="form-row">
+              <div><label for="name">Full Name</label><input id="name" name="name" type="text" placeholder="Your full name" required></div>
+              <div><label for="phone">Phone / WhatsApp</label><input id="phone" name="phone" type="tel" placeholder="+263 ..." required></div>
+            </div>
+            <div class="form-row">
+              <div><label for="email">Email Address</label><input id="email" name="email" type="email" placeholder="your@email.com"></div>
+              <div><label for="service">Service Needed</label>
+                <select id="service" name="service" required>
+                  <option value="" disabled selected>Select a service</option>
+                  <option>IT Products &amp; Services</option>
+                  <option>CCTV &amp; Surveillance</option>
+                  <option>Alarm Systems</option>
+                  <option>Access Control</option>
+                  <option>Vehicle Security</option>
+                  <option>Solar Energy Solutions</option>
+                  <option>Site Assessment / Consultation</option>
+                  <option>Other / Not Sure</option>
+                </select>
+              </div>
+            </div>
+            <div><label for="message">Project Details</label><textarea id="message" name="message" placeholder="Briefly describe your needs, location, and any useful details."></textarea></div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Send via WhatsApp</button>
+              <a href="mailto:jermtech@gmail.com" class="btn btn-secondary">Send via Email</a>
+            </div>
+            <p class="submit-note">On submission, the form opens WhatsApp with a structured enquiry message. This is useful for immediate live deployment before connecting a dedicated form backend.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-text" style="font-size:1rem;">JERM TECH &amp; SECURITY <span>Solutions (Pvt) Ltd</span></div>
+        <p>Trusted technology, security, and solar solutions for homes, businesses, and institutions across Zimbabwe.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="#services">IT Products &amp; Services</a></li>
+          <li><a href="#services">CCTV &amp; Surveillance</a></li>
+          <li><a href="#services">Alarm Systems</a></li>
+          <li><a href="#services">Access Control</a></li>
+          <li><a href="#services">Solar Energy Solutions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:+263772249179">+263 772 249 179</a></li>
+          <li><a href="https://wa.me/263713162241">WhatsApp: +263 713 162 241</a></li>
+          <li><a href="mailto:jermtech@gmail.com">jermtech@gmail.com</a></li>
+          <li><a href="#contact">8 Derera Close, Nyakamete, Mutare</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 JERM Tech &amp; Security Solutions (Pvt) Ltd. All rights reserved.</span>
+      <span>Mutare, Zimbabwe</span>
+    </div>
+  </footer>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.slider-dots button');
+    let currentSlide = 0;
+    let sliderTimer = null;
+
+    function goToSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+    function startSlider() {
+      clearInterval(sliderTimer);
+      sliderTimer = setInterval(nextSlide, 5400);
+    }
+
+    dots.forEach((dot, i) => dot.addEventListener('click', () => { goToSlide(i); startSlider(); }));
+    document.getElementById('nextSlide').addEventListener('click', () => { nextSlide(); startSlider(); });
+    document.getElementById('prevSlide').addEventListener('click', () => { prevSlide(); startSlider(); });
+    startSlider();
+
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      nav.style.padding = window.scrollY > 40 ? '.76rem 6%' : '1rem 6%';
+    });
+
+    function fallbackImage(label) {
+      const safe = (label || 'JERM Tech').replace(/[&<>]/g, '');
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0b1524" />
+              <stop offset="50%" stop-color="#12253f" />
+              <stop offset="100%" stop-color="#06080d" />
+            </linearGradient>
+            <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#63d8f2" stop-opacity=".85" />
+              <stop offset="50%" stop-color="#8875ff" stop-opacity=".72" />
+              <stop offset="100%" stop-color="#db88c9" stop-opacity=".72" />
+            </linearGradient>
+          </defs>
+          <rect width="1200" height="800" fill="url(#g)"/>
+          <circle cx="980" cy="120" r="190" fill="url(#g2)" opacity=".16"/>
+          <circle cx="200" cy="690" r="210" fill="url(#g2)" opacity=".13"/>
+          <rect x="90" y="120" width="400" height="560" rx="36" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.12)"/>
+          <image href="data:image/jpeg;base64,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/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A7+EUAhBj5oN//wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A6QJxxjx4ErgNP/8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AKWbtRN4JyRFWfP/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/FeecE8uAkCNn+//AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8AkL9p3/8AooH3tFW//wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD6ibKv/wD9b/cC3TX/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wA79JnyAfb8dgdb/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP3StgHtUHJGvrf/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD7vKbLze4R8Qv/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wDMHR55uPXP/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AI7qlf8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wAFX64+o1SwolL3y7X+mrz8Iv6qZyhY18er2v8A/wD/AP8AptBUVzqQV/kr3v1s8/oqd/JgC/mD2L70Vo4X/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AP8A/wD/AOvyoXv+1cwzu+L1Zetf+r1OpKy3lz/v8N+P3/8A/wD/AP8A+++vtu++/wD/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" x="170" y="215" width="240" height="240" preserveAspectRatio="xMidYMid slice"/>
+          <text x="560" y="340" fill="#eef3fb" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="700">${safe}</text>
+          <text x="560" y="410" fill="#c9d2dc" font-family="Arial, Helvetica, sans-serif" font-size="28" letter-spacing="3">JERM TECH &amp; SECURITY SOLUTIONS</text>
+          <text x="560" y="470" fill="#9db0c7" font-family="Arial, Helvetica, sans-serif" font-size="24">Professional branded placeholder image</text>
+        </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    document.querySelectorAll('img').forEach(img => {
+      img.loading = 'lazy';
+      img.referrerPolicy = 'no-referrer';
+      img.addEventListener('error', function onErr() {
+        this.removeEventListener('error', onErr);
+        this.src = fallbackImage(this.getAttribute('data-fallback-label') || this.alt || 'JERM Tech');
+      });
+    });
+
+    document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const service = document.getElementById('service').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const text = `New enquiry from the JERM website:%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AEmail: ${encodeURIComponent(email || 'Not provided')}%0AService: ${encodeURIComponent(service)}%0AMessage: ${encodeURIComponent(message || 'No additional details provided')}`;
+      window.open(`https://wa.me/263713162241?text=${text}`, '_blank');
+    });
+  </script>
+</body>
+</html>
